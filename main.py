@@ -56,7 +56,7 @@ GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAAjQqfqJpVrViWGJY
 
 # Configuração Email
 EMAIL_REMETENTE = "isabelatamie@gmail.com"
-EMAIL_SENHA_APP = "yfkgibtorthmccla"
+EMAIL_SENHA_APP = "SENHA"
 EMAIL_DESTINO = "isabelatamie@gmail.com"
 #"alessandrohoras@umc.br"
 
