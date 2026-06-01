@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "author": "Isabela Tamie Shihara",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": { 
+        "env": "micropython-20231227-v1.22.0",
+        "wifi": "Wokwi-GUEST"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -16.2,
+      "left": 200.7,
+      "rotate": 90,
+      "attrs": { "temperature": "36.7" }
+    },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 32, "left": -258.4, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 137.1, "left": -223.4, "attrs": { "concentration": "0" } },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 127.94,
+      "left": 182.63,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 249,
+      "left": 108.6,
+      "rotate": 90,
+      "attrs": { "color": "grey", "xray": "1", "key": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 249,
+      "left": -73.8,
+      "rotate": 90,
+      "attrs": { "color": "red", "xray": "1", "key": "1" }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": 259.2,
+      "left": 12.38,
+      "rotate": 180,
+      "attrs": {}
+    },
+    { "type": "wokwi-led", "id": "led1", "top": -186, "left": 42.2, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led2", "top": -186, "left": 80.6, "attrs": { "color": "blue" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -111.8,
+      "left": 75.95,
+      "rotate": 270,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -111.8,
+      "left": 37.55,
+      "rotate": 270,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -89.1,
+      "left": 177.3,
+      "rotate": 90,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": -112.2,
+      "left": -169.2,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay2",
+      "top": -150.6,
+      "left": -73.2,
+      "rotate": 270,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "h0", "v-48", "h-201.6", "v48" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "h-48", "v-28.8" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "h-28.8", "v105.7" ] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h19.2", "v-86.4" ] ],
+    [ "esp:GND.1", "ldr1:GND", "black", [ "h-23.81", "v-28.8" ] ],
+    [ "ldr1:AO", "esp:34", "green", [ "h28.8", "v-77.5" ] ],
+    [ "gas1:VCC", "esp:3V3", "red", [ "h48", "v-154.5" ] ],
+    [ "gas1:GND", "esp:GND.1", "black", [ "h57.6", "v-20" ] ],
+    [ "gas1:AOUT", "esp:35", "green", [ "h38.4", "v-76.8" ] ],
+    [ "esp:3V3", "oled1:VCC", "green", [ "h-23.81", "v-38.4", "h153.6", "v96", "h96" ] ],
+    [ "oled1:GND", "esp:GND.3", "black", [ "v-38.4", "h-96", "v-9.6" ] ],
+    [ "oled1:SDA", "esp:21", "green", [ "v-57.6", "h0.07" ] ],
+    [ "esp:22", "oled1:SCL", "green", [ "h14.44", "v0", "h0", "v57.6", "h124.8" ] ],
+    [ "esp:GND.3", "btn1:1.l", "black", [ "h0" ] ],
+    [ "esp:19", "btn1:2.r", "green", [ "h14.44", "v220.8", "h19.2", "v-9.8" ] ],
+    [ "btn2:1.r", "esp:27", "green", [ "v9.8", "h19.2", "v-192" ] ],
+    [ "esp:GND.1", "btn2:2.l", "black", [ "h0" ] ],
+    [ "esp:GND.1", "pir1:GND", "black", [ "h-23.81", "v76.8", "h67.2" ] ],
+    [ "pir1:VCC", "esp:5V", "red", [ "v-38.4", "h-96", "v-19.2" ] ],
+    [ "esp:18", "pir1:OUT", "green", [ "h33.64", "v124.8", "h-76.8" ] ],
+    [ "bz1:1", "esp:15", "green", [ "h-48", "v230.4" ] ],
+    [ "esp:GND.2", "bz1:2", "black", [ "v0", "h14.44", "v-76.8" ] ],
+    [ "relay1:VCC", "esp:5V", "red", [ "v19.2", "h57.6", "v201.6" ] ],
+    [ "esp:GND.1", "relay1:GND", "black", [ "h-71.81", "v-134.4", "h-38.4" ] ],
+    [ "esp:23", "relay1:IN", "green", [ "h43.24", "v-48", "h-240" ] ],
+    [ "esp:5", "relay2:IN", "green", [ "h52.84", "v-144", "h-153.4" ] ],
+    [ "esp:GND.2", "relay2:GND", "black", [ "v-57.6", "h-91.16" ] ],
+    [ "esp:5V", "relay2:VCC", "red", [ "h0" ] ],
+    [ "r2:2", "led1:A", "green", [ "h0" ] ],
+    [ "r1:2", "led2:A", "green", [ "h0" ] ],
+    [ "esp:GND.2", "led2:C", "black", [ "v-76.8", "h-4.76" ] ],
+    [ "esp:GND.2", "led1:C", "black", [ "v-76.8", "h-43.16", "v-96" ] ],
+    [ "esp:16", "r1:1", "green", [ "h0" ] ],
+    [ "esp:17", "r2:1", "green", [ "h14.44", "v-182.4", "h-48" ] ]
+  ],
+  "dependencies": {}
+}
