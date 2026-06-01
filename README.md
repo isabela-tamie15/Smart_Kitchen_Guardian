@@ -21,29 +21,33 @@ O **Smart Kitchen Guardian** é uma solução de Internet das Coisas (IoT) proje
 * **🌐 Controle Local e Remoto:** Dashboard interativo construído no Node-RED e um servidor web embarcado no próprio microcontrolador.
 
 ---
-
 ## 📐 Arquitetura do Sistema
 
-O projeto é estruturado em três camadas fundamentais de IoT:
+O ecossistema é dividido em 3 camadas principais, integradas por diferentes protocolos de comunicação:
 
-┌─────────────────────────────────────────────────────────────┐
-│                     CAMADA DE APLICAÇÃO                     │
-│  ┌──────────────┐   ┌──────────────┐   ┌─────────────────┐  │
-│  │   Node-RED   │   │Google Sheets │   │ Servidor Web Local│  │
-│  └──────▲───────┘   └──────▲───────┘   └────────▲────────┘  │
-└─────────┼──────────────────┼────────────────────┼───────────┘
-│ MQTT             │ HTTP POST          │ HTTP
-┌─────────▼──────────────────┴────────────────────▼───────────┐
-│                   CAMADA DE PROCESSAMENTO                   │
-│                        ESP32 (Firmware)                     │
-└─────────────────────────▲───────────────────────────────────┘
-│ GPIO / ADC / I2C
-┌─────────────────────────┴───────────────────────────────────┐
-│                     CAMADA DE PERCEPÇÃO                     │
-│   [DHT22]         [LDR]          [MQ-5]          [PIR]      │
-└─────────────────────────────────────────────────────────────┘
+> [!NOTE]
+> ### 🟦 CAMADA DE APLICAÇÃO (Visualização e Controle Superior)
+> ┌─────────────────────────────────────────────────────────────┐
+> │  ┌──────────────┐   ┌──────────────┐   ┌─────────────────┐  │
+> │  │   Node-RED   │   │Google Sheets │   │ Servidor Web Local│  │
+> │  └──────▲───────┘   └──────▲───────┘   └────────▲────────┘  │
+> └─────────┼──────────────────┼────────────────────┼───────────┘
+>           │ MQTT             │ HTTP POST          │ HTTP
 
+> [!IMPORTANT]
+> ### 🟪 CAMADA DE PROCESSAMENTO (Core do Sistema)
+> ┌─────────▼──────────────────┴────────────────────▼───────────┐
+> │                   CAMADA DE PROCESSAMENTO                   │
+> │                        ESP32 (Firmware)                     │
+> └─────────────────────────▲───────────────────────────────────┘
+>                           │ GPIO / ADC / I2C
 
+> [!WARNING]
+> ### 🟧 CAMADA DE PERCEPÇÃO (Hardware e Sensores)
+> ┌─────────────────────────┴───────────────────────────────────┐
+> │                     CAMADA DE PERCEPÇÃO                     │
+> │   [DHT22]         [LDR]          [MQ-5]          [PIR]      │
+> └─────────────────────────────────────────────────────────────┘
 ---
 
 ## 🛠️ Hardware e Mapeamento de Pinos
